@@ -20,14 +20,21 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "backdrop-blur-md bg-[var(--color-bg)]/80 border-b border-[var(--color-border)]"
+          ? "backdrop-blur-md bg-[var(--color-bg)]/85 border-b border-[var(--color-border)]"
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2">
-          <Image src="/logo-nexo.svg" alt="NEXO" width={80} height={28} priority />
+        <a href="#" className="flex items-center">
+          <Image
+            src="/logo-nexo.png"
+            alt="NEXO"
+            width={110}
+            height={40}
+            priority
+            className="object-contain"
+          />
         </a>
 
         {/* Links desktop */}
@@ -45,7 +52,12 @@ export default function Navbar() {
 
         {/* CTA desktop */}
         <div className="hidden md:block">
-          <Button size="sm" onClick={() => document.getElementById("agenda")?.scrollIntoView({ behavior: "smooth" })}>
+          <Button
+            size="sm"
+            onClick={() =>
+              document.getElementById("agenda")?.scrollIntoView({ behavior: "smooth" })
+            }
+          >
             {NAV.cta}
           </Button>
         </div>

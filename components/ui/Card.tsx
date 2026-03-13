@@ -26,9 +26,9 @@ export default function Card({
     <div
       className={`
         rounded-2xl bg-[var(--color-surface)] border
-        ${featured ? "border-[var(--color-primary)]/40 shadow-xl shadow-sky-500/10" : "border-[var(--color-border)]"}
+        ${featured ? "border-violet-500/30 shadow-xl shadow-violet-500/10" : "border-[var(--color-border)]"}
         flex flex-col transition-all duration-300 hover:-translate-y-1
-        hover:border-[var(--color-primary)]/50 hover:shadow-lg hover:shadow-sky-500/10
+        hover:border-violet-500/50 hover:shadow-lg hover:shadow-violet-500/10
         ${className}
       `}
     >

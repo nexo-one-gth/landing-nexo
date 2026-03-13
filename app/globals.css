@@ -1,25 +1,23 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Variables de diseño NEXO
-   Tailwind v4 usa @theme para extender el sistema de diseño
-   directamente desde CSS — sin tailwind.config.ts
+   Variables de diseño NEXO — paleta ajustada al logo (púrpura → cyan)
    ============================================================ */
 
 :root {
-  /* Paleta principal */
-  --color-primary: #0ea5e9;       /* Cyan tecnológico */
-  --color-primary-dark: #0284c7;  /* Hover del primario */
-  --color-bg: #0f172a;            /* Azul noche — fondo base */
-  --color-surface: #1e293b;       /* Cards y superficies elevadas */
-  --color-text: #f1f5f9;          /* Texto principal */
-  --color-text-muted: #94a3b8;    /* Texto secundario / subtítulos */
-  --color-accent: #38bdf8;        /* Acento para highlights */
-  --color-border: #334155;        /* Bordes de cards y separadores */
+  --color-primary: #8b5cf6;        /* Violeta principal */
+  --color-primary-dark: #7c3aed;   /* Hover */
+  --color-bg: #0a0a12;             /* Negro azulado profundo */
+  --color-surface: #12121f;        /* Cards / superficies */
+  --color-surface-2: #1a1a2e;      /* Superficies secundarias */
+  --color-text: #f1f5f9;
+  --color-text-muted: #94a3b8;
+  --color-accent: #22d3ee;         /* Cyan del logo */
+  --color-border: #1e1e35;
+  --color-border-glow: #8b5cf6;
+  --gradient-brand: linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
 }
 
-/* @theme expone las variables como utilidades de Tailwind,
-   por ejemplo: text-primary, bg-surface, border-border */
 @theme inline {
   --color-primary: var(--color-primary);
   --color-primary-dark: var(--color-primary-dark);
@@ -41,4 +39,18 @@ body {
   color: var(--color-text);
   font-family: var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Gradiente de texto reutilizable */
+.gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Separador gradiente */
+.divider-gradient {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-glow), transparent);
 }

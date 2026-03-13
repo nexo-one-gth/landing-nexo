@@ -10,17 +10,22 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Fondo: gradiente + patrón de puntos SVG */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-bg)] via-[#0c1a2e] to-[var(--color-bg)]" />
+      {/* Fondo base */}
+      <div className="absolute inset-0 bg-[var(--color-bg)]" />
+
+      {/* Patrón de puntos */}
       <div
-        className="absolute inset-0 opacity-30"
+        className="absolute inset-0 opacity-20"
         style={{
           backgroundImage: `radial-gradient(circle, #334155 1px, transparent 1px)`,
-          backgroundSize: "32px 32px",
+          backgroundSize: "28px 28px",
         }}
       />
-      {/* Glow de acento */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Glow violeta izquierda */}
+      <div className="absolute top-1/4 -left-40 w-[500px] h-[500px] bg-violet-600/15 rounded-full blur-3xl pointer-events-none" />
+      {/* Glow cyan derecha */}
+      <div className="absolute bottom-1/4 -right-40 w-[400px] h-[400px] bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
         {/* Badge */}
@@ -28,9 +33,9 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[var(--color-primary)]/30 bg-[var(--color-primary)]/10 text-[var(--color-accent)] text-sm font-medium mb-8"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-sm font-medium mb-8"
         >
-          <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
           IA aplicada a ventas de Medicina Prepaga
         </motion.div>
 
@@ -43,7 +48,7 @@ export default function Hero() {
         >
           {HERO.headline}
           <br />
-          <span className="text-[var(--color-accent)]">{HERO.headlineAccent}</span>
+          <span className="gradient-text">{HERO.headlineAccent}</span>
         </motion.h1>
 
         {/* Subtítulo */}
@@ -69,6 +74,25 @@ export default function Hero() {
           <Button size="lg" variant="outline" onClick={() => scrollTo("servicios")}>
             {HERO.ctaSecondary}
           </Button>
+        </motion.div>
+
+        {/* Stats rápidas */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="grid grid-cols-3 gap-8 mt-20 pt-10 border-t border-[var(--color-border)]"
+        >
+          {[
+            { value: "3x", label: "más velocidad de cotización" },
+            { value: "100%", label: "datos centralizados" },
+            { value: "0", label: "hojas de cálculo" },
+          ].map((stat) => (
+            <div key={stat.label} className="text-center">
+              <p className="text-3xl md:text-4xl font-extrabold gradient-text">{stat.value}</p>
+              <p className="text-[var(--color-text-muted)] text-sm mt-1">{stat.label}</p>
+            </div>
+          ))}
         </motion.div>
       </div>
     </section>

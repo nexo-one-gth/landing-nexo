@@ -5,10 +5,17 @@ import { SITE, FOOTER } from "@/lib/constants";
 export default function Footer() {
   return (
     <footer className="bg-[var(--color-bg)] border-t border-[var(--color-border)] py-12 px-6">
+      <div className="divider-gradient mb-12 -mt-px" />
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         {/* Logo + copyright */}
         <div className="flex flex-col items-center md:items-start gap-3">
-          <Image src="/logo-nexo.svg" alt="NEXO" width={72} height={24} />
+          <Image
+            src="/logo-nexo.png"
+            alt="NEXO"
+            width={90}
+            height={32}
+            className="object-contain"
+          />
           <p className="text-[var(--color-text-muted)] text-sm">{FOOTER.copyright}</p>
         </div>
 
