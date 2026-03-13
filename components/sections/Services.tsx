@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   LayoutDashboard,
   Calculator,
@@ -11,6 +12,7 @@ import {
 import Card from "@/components/ui/Card";
 import Button from "@/components/ui/Button";
 import FadeIn from "@/components/ui/FadeIn";
+import ServiceModal from "@/components/ui/ServiceModal";
 import { SERVICES } from "@/lib/constants";
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -21,7 +23,11 @@ const ICON_MAP: Record<string, React.ElementType> = {
   Plug,
 };
 
+type FeaturedService = typeof SERVICES.featured[number];
+
 export default function Services() {
+  const [selected, setSelected] = useState<FeaturedService | null>(null);
+
   return (
     <section id="servicios" className="py-24 px-6 bg-[var(--color-surface)]">
       <div className="divider-gradient mb-0 -mt-px" />
@@ -49,7 +55,12 @@ export default function Services() {
                   featured
                   className="relative h-full"
                   footer={
-                    <Button variant="outline" size="sm" className="w-full">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="w-full"
+                      onClick={() => setSelected(service)}
+                    >
                       {service.cta}
                     </Button>
                   }
@@ -64,7 +75,7 @@ export default function Services() {
 
                   {/* Ícono */}
                   <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-500/10 border border-violet-500/20 flex items-center justify-center mb-5">
-                    {Icon && <Icon size={28} className="gradient-text" />}
+                    {Icon && <Icon size={28} className="text-[var(--color-accent)]" />}
                   </div>
 
                   {/* Texto */}
@@ -104,6 +115,13 @@ export default function Services() {
           })}
         </div>
       </div>
+
+      {/* Modal de detalle */}
+      <ServiceModal
+        open={selected !== null}
+        onClose={() => setSelected(null)}
+        service={selected}
+      />
     </section>
   );
 }

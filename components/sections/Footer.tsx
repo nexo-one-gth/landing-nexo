@@ -14,7 +14,7 @@ export default function Footer() {
             alt="NEXO"
             width={90}
             height={32}
-            className="object-contain"
+            className="object-contain mix-blend-screen"
           />
           <p className="text-[var(--color-text-muted)] text-sm">{FOOTER.copyright}</p>
         </div>
